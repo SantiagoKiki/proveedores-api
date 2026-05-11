@@ -21,7 +21,7 @@ client = MongoClient(os.environ["MONGO_URI"])
 # client = MongoClient("")
 # TODO: conectarse a la base de datos Admonsis  
 # db = client["ISIS*******"]
-db = client["ISIS2304E33202610"]
+db = client["ISIS2304M04202610"]
 
 @app.get("/")
 def inicio():
