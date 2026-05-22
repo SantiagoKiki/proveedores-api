@@ -54,6 +54,11 @@ def get_eventos(bar_id: int):
 # POST - registrar un evento
 @app.post('/bares/{bar_id}/eventos')
 def post_evento(bar_id: int, datos: dict):
+    if "nombre" not in datos:
+        return {"error": "El campo nombre es obligatorio"}
+
+    if "descripcion" not in datos:
+        return {"error": "El campo descripcion es obligatorio"}
     datos['bar_id'] = bar_id
     datos['fecha_creacion'] = datetime.now().isoformat()
     db["eventos"].insert_one(datos)
